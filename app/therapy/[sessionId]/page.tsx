@@ -257,21 +257,17 @@ export default function TherapyPage() {
 
       console.log("Sending message to API...");
       // Send message to API
-      const response = await sendChatMessage(sessionId, currentMessage);
+      const response = await sendChatMessage(currentMessage);
       console.log("Raw API response:", response);
 
       // Parse the response if it's a string
-      const aiResponse =
-        typeof response === "string" ? JSON.parse(response) : response;
+      const aiResponse = response;
       console.log("Parsed AI response:", aiResponse);
 
       // Add AI response with metadata
       const assistantMessage: ChatMessage = {
-        role: "assistant",
-        content:
-          aiResponse.response ||
-          aiResponse.message ||
-          "I'm here to support you. Could you tell me more about what's on your mind?",
+  role: "assistant",
+  content: aiResponse.output || aiResponse.response || aiResponse.message || "I apologize, I couldn't process that. Please try again.",
         timestamp: new Date(),
         metadata: {
           analysis: aiResponse.analysis || {
