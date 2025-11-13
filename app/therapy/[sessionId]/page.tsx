@@ -16,6 +16,7 @@ import {
   Smile,
   PlusCircle,
   MessageSquare,
+  Mic,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
@@ -43,6 +44,7 @@ import {
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { formatDistanceToNow } from "date-fns";
 import { Separator } from "@/components/ui/separator";
+import VoiceTherapistPage from "@/components/voice-therapist";
 
 interface SuggestedQuestion {
   id: string;
@@ -107,6 +109,8 @@ export default function TherapyPage() {
     params.sessionId as string
   );
   const [sessions, setSessions] = useState<ChatSession[]>([]);
+  const [isVoiceMode, setIsVoiceMode] = useState(false);
+  const [voiceActive, setVoiceActive] = useState(false);
 
   const handleNewSession = async () => {
     try {
@@ -266,8 +270,12 @@ export default function TherapyPage() {
 
       // Add AI response with metadata
       const assistantMessage: ChatMessage = {
-  role: "assistant",
-  content: aiResponse.output || aiResponse.response || aiResponse.message || "I apologize, I couldn't process that. Please try again.",
+        role: "assistant",
+        content:
+          aiResponse.output ||
+          aiResponse.response ||
+          aiResponse.message ||
+          "I apologize, I couldn't process that. Please try again.",
         timestamp: new Date(),
         metadata: {
           analysis: aiResponse.analysis || {
@@ -384,6 +392,13 @@ export default function TherapyPage() {
       const event = new Event("submit") as unknown as React.FormEvent;
       handleSubmit(event);
     }, 0);
+  };
+
+  const handleVoiceToggle = () => {
+    setIsVoiceMode(!isVoiceMode);
+    setVoiceActive(!isVoiceMode);
+    console.log("Voice mode toggled:", !isVoiceMode);
+    // Voice agent will be integrated here later
   };
 
   const handleCompleteSession = async () => {
@@ -521,6 +536,18 @@ export default function TherapyPage() {
                 </p>
               </div>
             </div>
+            <Button
+              onClick={handleVoiceToggle}
+              variant={isVoiceMode ? "default" : "outline"}
+              size="sm"
+              className={cn(
+                "gap-2",
+                isVoiceMode && "bg-red-500 hover:bg-red-600 animate-pulse"
+              )}
+            >
+              <Mic className="w-4 h-4" />
+              {isVoiceMode ? "Voice Active" : "Start Voice"}
+            </Button>
           </div>
 
           {messages.length === 0 ? (
