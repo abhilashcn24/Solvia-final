@@ -6,10 +6,8 @@ import {
   Brain,
   Shield,
   Fingerprint,
-  Activity,
   Bot,
   LineChart,
-  Wifi,
   Heart,
 } from "lucide-react";
 
@@ -33,18 +31,6 @@ const features = [
       "Advanced NLP and emotion detection helps understand your mental state and provide appropriate interventions.",
   },
   {
-    icon: <Activity className="w-10 h-10 text-primary" />,
-    title: "Crisis Detection",
-    description:
-      "Real-time monitoring and emergency response protocols to ensure your safety during critical situations.",
-  },
-  {
-    icon: <Wifi className="w-10 h-10 text-primary" />,
-    title: "IoT Integration",
-    description:
-      "Connect with smart home devices to create an ambient therapeutic environment that adapts to your needs.",
-  },
-  {
     icon: <LineChart className="w-10 h-10 text-primary" />,
     title: "Progress Tracking",
     description:
@@ -55,12 +41,6 @@ const features = [
     title: "Privacy First",
     description:
       "End-to-end encryption and zero-knowledge proofs ensure your data remains completely confidential.",
-  },
-  {
-    icon: <Heart className="w-10 h-10 text-primary" />,
-    title: "Holistic Care",
-    description:
-      "Integration with wearables and health providers for comprehensive mental wellness monitoring.",
   },
 ];
 
