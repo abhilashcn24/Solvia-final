@@ -18,18 +18,18 @@ const features = [
     description:
       "24/7 access to empathetic AI agents trained in various therapeutic approaches, providing personalized mental health support.",
   },
-  {
-    icon: <Shield className="w-10 h-10 text-primary" />,
-    title: "Blockchain Security",
-    description:
-      "Your therapy sessions are secured by blockchain technology, ensuring complete privacy and transparent record-keeping.",
-  },
-  {
-    icon: <Brain className="w-10 h-10 text-primary" />,
-    title: "Smart Analysis",
-    description:
-      "Advanced NLP and emotion detection helps understand your mental state and provide appropriate interventions.",
-  },
+  // {
+  //   icon: <Shield className="w-10 h-10 text-primary" />,
+  //   title: "Blockchain Security",
+  //   description:
+  //     "Your therapy sessions are secured by blockchain technology, ensuring complete privacy and transparent record-keeping.",
+  // },
+  // {
+  //   icon: <Brain className="w-10 h-10 text-primary" />,
+  //   title: "Smart Analysis",
+  //   description:
+  //     "Advanced NLP and emotion detection helps understand your mental state and provide appropriate interventions.",
+  // },
   {
     icon: <LineChart className="w-10 h-10 text-primary" />,
     title: "Progress Tracking",

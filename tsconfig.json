@@ -28,6 +28,6 @@
     "**/*.tsx",
     ".next/types/**/*.ts",
     "lib/db/dbConfig.jsx"
-  ],
+, "app/api/chat/sessions/[sessionId]/history/route.ts"  ],
   "exclude": ["node_modules"]
 }
